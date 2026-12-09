@@ -6,4 +6,4 @@ resources:
 
 images:
   - name: ghcr.io/tautulli/tautulli # or lscr.io/linuxserver/tautulli
-    newTag: v2.19.1
+    newTag: v2.19.2
