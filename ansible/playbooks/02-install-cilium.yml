@@ -24,7 +24,7 @@
   become: false
 
   vars:
-    cilium_version: "1.19.4"
+    cilium_version: "1.20.5"
     kubeconfig_path: "~/.kube/config"
     crd_base_url: "https://raw.githubusercontent.com/cilium/cilium/v{{ cilium_version }}/pkg/k8s/apis/cilium.io/client/crds/v2"
     cilium_crds:
@@ -91,4 +91,8 @@
           --set tunnelProtocol=geneve \
           --set installNoConntrackIptablesRules=false \
           --set mtu=1450 \
-          --set vlan.mtu=1450
+          --set vlan.mtu=1450 \
+          --set bpf.mapDynamicSizeRatio=0.005 \
+          --set bpf.ctTcpMax=524288 \
+          --set bpf.ctAnyMax=262144 \
+          --set rollOutCiliumPods=true
