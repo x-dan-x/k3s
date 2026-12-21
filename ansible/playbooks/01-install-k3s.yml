@@ -135,5 +135,5 @@
       delegate_to: localhost
       become: false
       shell: |
-        kubectl label node {{ inventory_hostname }} node.kubernetes.io/gpu=true --overwrite
+        kubectl label node {{ inventory_hostname }} node.kubernetes.io/gpu=true gpu.intel.com/i915=true --overwrite
       when: internal_dri.stat.exists
