@@ -45,6 +45,7 @@ spec:
   accessModes:
     - ReadWriteMany
   storageClassName: nfs-omv-all # ◄── Explicitly matches the new PV tag above
+  volumeName: nfs-omv-all-pv-plex
   resources:
     requests:
       storage: 100Ti

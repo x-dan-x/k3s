@@ -8,6 +8,7 @@ spec:
   accessModes:
     - ReadWriteMany      # ◄── Allows multiple pods across the cluster to read/write simultaneously
   storageClassName: nfs-omv-all
+  volumeName: nfs-omv-all-pv-arrs
   resources:
     requests:
       storage: 100Ti

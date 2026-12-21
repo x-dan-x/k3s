@@ -38,6 +38,7 @@ spec:
   accessModes:
     - ReadWriteMany
   storageClassName: nfs-omv-all
+  volumeName: nfs-all-media-pv
   resources:
     requests:
       storage: 100Ti
