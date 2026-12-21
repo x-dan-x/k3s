@@ -60,7 +60,7 @@
 
   vars:
     longhorn_namespace: longhorn-system
-    longhorn_version: "1.11.2"
+    longhorn_version: "1.13.0"
     longhorn_values_file: "{{ playbook_dir }}/../../cluster/base/longhorn/values.yaml"
 
   tasks:
