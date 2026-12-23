@@ -85,6 +85,34 @@ data:
     []
   widgets.yaml: |
     []
+  custom.js: |
+    // Away from home, point dashboard links at the public names
+    (() => {
+      const PUBLIC = "johnsonland.net";
+      const LOCAL = ".dtxlan.net";
+      if (!location.hostname.endsWith("." + PUBLIC)) return;
+
+      // internal name -> public name, where they differ
+      const renamed = { seerr: "requests" };
+      // only services that Pangolin publishes
+      const published = new Set(["argo", "lidarr", "longhorn", "plex", "prowlarr", "radarr",
+        "requests", "sab", "sonarr", "tautulli", "tracearr", "txvpn"]);
+
+      const rewrite = (event) => {
+        const link = event.target.closest && event.target.closest("a[href]");
+        if (!link) return;
+        const url = new URL(link.href, location.href);
+        if (!url.hostname.endsWith(LOCAL)) return;
+        const local = url.hostname.slice(0, -LOCAL.length);
+        const name = renamed[local] || local;
+        if (!published.has(name)) return;
+        url.hostname = name + "." + PUBLIC;
+        url.port = "";
+        link.href = url.href;
+      };
+      ["mousedown", "click", "auxclick", "contextmenu"].forEach(
+        (type) => document.addEventListener(type, rewrite, true));
+    })();
   custom.css: |
     /* Custom styles go here */
 ---
