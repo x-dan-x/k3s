@@ -10,9 +10,8 @@ defaultSettings:
   concurrentAutomaticEngineUpgradePerNodeLimit: 1
   concurrentReplicaRebuildPerNodeLimit: 1
   createDefaultDiskLabeledNodes: true
-  dataLocality: disabled
   defaultDataPath: /var/lib/longhorn
-  defaultReplicaCount: 1
+  defaultReplicaCount: 2
   guaranteedEngineManagerCPU: 0.1
   guaranteedReplicaManagerCPU: 0.1
   orphanAutoDeletion: true
@@ -21,7 +20,7 @@ defaultSettings:
   snapshotMaxCount: 250
   staleReplicaTimeout: 30
   storageMinimalAvailablePercentage: 10
-  storageOverProvisioningPercentage: 200
+  storageOverProvisioningPercentage: 100
   v2DataEngine: false
 ingress:
   enabled: false
@@ -30,5 +29,6 @@ metrics:
     enabled: false
 persistence:
   defaultClass: true
-  defaultClassReplicaCount: 1
+  defaultClassReplicaCount: 2
+  defaultDataLocality: best-effort
   reclaimPolicy: Delete
