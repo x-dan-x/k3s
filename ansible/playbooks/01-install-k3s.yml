@@ -110,6 +110,24 @@
         creates: /usr/local/bin/k3s
       when: inventory_hostname != groups['k3s_server'][0]
 
+    # Ubuntu's host profile also attaches to Transmission inside containers
+    - name: Check for the host Transmission AppArmor profile
+      stat:
+        path: /etc/apparmor.d/transmission
+      register: transmission_aa
+
+    - name: Disable the host Transmission AppArmor profile
+      file:
+        src: /etc/apparmor.d/transmission
+        dest: /etc/apparmor.d/disable/transmission
+        state: link
+      register: transmission_disabled
+      when: transmission_aa.stat.exists
+
+    - name: Unload the host Transmission AppArmor profile
+      command: apparmor_parser -R /etc/apparmor.d/transmission
+      when: transmission_disabled is changed
+
     - name: Ensure k3s service is enabled and running
       systemd:
         name: k3s

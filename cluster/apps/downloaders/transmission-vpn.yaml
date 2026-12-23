@@ -66,6 +66,10 @@ spec:
           value: "true"                # ◄── Keeps temporary files separate
         - name: TRANSMISSION_WATCH_DIR
           value: "/data/watch"         # ◄── Optional: If you use a blackhole/watch folder
+        - name: TRANSMISSION_RPC_HOST_WHITELIST_ENABLED
+          value: "true"
+        - name: TRANSMISSION_RPC_HOST_WHITELIST
+          value: "txvpn.dtxlan.net,txvpn.johnsonland.net,transmission-vpn-service.downloaders.svc.cluster.local,transmission-vpn-service.downloaders,localhost,127.0.0.1"
         volumeMounts:
         - name: config-storage
           mountPath: /config
