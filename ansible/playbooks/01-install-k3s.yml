@@ -39,12 +39,15 @@
         content: |
           cluster-init: true
           node-ip: "{{ ansible_host }}"
-          tls-san: "{{ ansible_host }}"
+          tls-san:
+            - "{{ ansible_host }}"
+            - "{{ k3s_vip }}"
           flannel-backend: "none"
           disable-network-policy: true
           disable-kube-proxy: true
           disable:
             - traefik
+            - servicelb
           write-kubeconfig-mode: "644"
       when: inventory_hostname == groups['k3s_server'][0]
 
@@ -69,6 +72,16 @@
         mode: '0755'
       when: inventory_hostname != groups['k3s_server'][0]
 
+    - name: Check whether the VIP is already serving the API
+      wait_for:
+        host: "{{ k3s_vip }}"
+        port: 6443
+        timeout: 5
+      register: vip_check
+      ignore_errors: true
+      check_mode: false
+      when: inventory_hostname != groups['k3s_server'][0]
+
     - name: Write K3s joining configuration file
       copy:
         dest: /etc/rancher/k3s/config.yaml
@@ -76,15 +89,18 @@
         group: root
         mode: '0644'
         content: |
-          server: "https://{{ hostvars[groups['k3s_server'][0]].ansible_host }}:6443"
+          server: "https://{{ k3s_vip if vip_check is succeeded else hostvars[groups['k3s_server'][0]].ansible_host }}:6443"
           token: "{{ main_token.content | b64decode | trim }}"
           node-ip: "{{ ansible_host }}"
-          tls-san: "{{ ansible_host }}"
+          tls-san:
+            - "{{ ansible_host }}"
+            - "{{ k3s_vip }}"
           flannel-backend: "none"
           disable-network-policy: true
           disable-kube-proxy: true
           disable:
             - traefik
+            - servicelb
           write-kubeconfig-mode: "644"
       when: inventory_hostname != groups['k3s_server'][0]
 
@@ -137,3 +153,26 @@
       shell: |
         kubectl label node {{ inventory_hostname }} node.kubernetes.io/gpu=true gpu.intel.com/i915=true --overwrite
       when: internal_dri.stat.exists
+
+- name: Point the kubeconfig at the VIP once kube-vip is serving it
+  hosts: control
+  connection: local
+  become: false
+  gather_facts: false
+
+  tasks:
+    - name: Check whether the VIP answers
+      wait_for:
+        host: "{{ k3s_vip }}"
+        port: 6443
+        timeout: 10
+      register: vip
+      check_mode: false
+      ignore_errors: true
+
+    - name: Use the VIP in the kubeconfig
+      replace:
+        path: "~/.kube/config"
+        regexp: 'server: https://.*:6443'
+        replace: "server: https://{{ k3s_vip }}:6443"
+      when: vip is succeeded
