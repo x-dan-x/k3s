@@ -1,0 +1,34 @@
+defaultBackupStore:
+  backupTarget: nfs://192.168.10.120:/all/backups
+csi:
+  kubeletRootDir: /var/lib/kubelet
+defaultSettings:
+  allowVolumeCreationWithDegradedAvailability: true
+  backupCompressionMethod: lz4
+#  backupTarget: nfs://192.168.10.120:/export/all/backups
+#  backupTargetCredentialSecret: ""
+  concurrentAutomaticEngineUpgradePerNodeLimit: 1
+  concurrentReplicaRebuildPerNodeLimit: 1
+  createDefaultDiskLabeledNodes: true
+  dataLocality: disabled
+  defaultDataPath: /var/lib/longhorn
+  defaultReplicaCount: 1
+  guaranteedEngineManagerCPU: 0.1
+  guaranteedReplicaManagerCPU: 0.1
+  orphanAutoDeletion: true
+  replicaAutoBalance: disabled
+  snapshotDataIntegrity: disabled
+  snapshotMaxCount: 250
+  staleReplicaTimeout: 30
+  storageMinimalAvailablePercentage: 10
+  storageOverProvisioningPercentage: 200
+  v2DataEngine: false
+ingress:
+  enabled: false
+metrics:
+  serviceMonitor:
+    enabled: false
+persistence:
+  defaultClass: true
+  defaultClassReplicaCount: 1
+  reclaimPolicy: Delete
