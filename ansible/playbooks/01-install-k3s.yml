@@ -6,7 +6,7 @@
   gather_facts: yes
 
   vars:
-    k3s_version: "v1.37.2+k3s1"
+    k3s_version: "v1.37.4+k3s1"  # 1.37.4 or later: fixes blocked container signals on Ubuntu 26.04
     k3s_server_args: >
       --disable traefik
       --flannel-backend=none
