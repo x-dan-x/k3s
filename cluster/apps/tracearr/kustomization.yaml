@@ -12,4 +12,4 @@ resources:
 # Pin app version via Kustomize image override
 images:
   - name: ghcr.io/connorgallopo/tracearr
-    newTag: "3.3.3"
+    newTag: "3.4.0"
