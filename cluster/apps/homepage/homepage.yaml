@@ -7,18 +7,16 @@ data:
   settings.yaml: |
     title: dtxlan.net Home
     base: https://homepage.dtxlan.net
+    layout:
+      Watch: {style: row, columns: 5}
+      Library: {style: row, columns: 5}
+      Downloads: {style: row, columns: 5}
+      Cluster: {style: row, columns: 5}
+      Network: {style: row, columns: 5}
+      Hosts: {style: row, columns: 5}
   # Modern syntax for service declarations
   services.yaml: |
-    - Cluster Management:
-        - Argo CD:
-            icon: "argo-cd"
-            href: "https://argo.dtxlan.net"
-            description: "GitOps Deployment Engine"
-        - Longhorn:
-            icon: "longhorn"
-            href: "https://longhorn.dtxlan.net"
-            description: "Node storage management"
-    - Apps:
+    - Watch:
         - Plex:
             icon: "plex"
             href: "https://plex.dtxlan.net:32400"
@@ -31,23 +29,23 @@ data:
             icon: "tautulli"
             href: "https://tautulli.dtxlan.net"
             description: "Plex Stats"
-        - MediaLyze:
-            icon: "medialyze"
-            href: "https://medialyze.dtxlan.net"
-            description: "Media Stats"
-        - Tracearr: 
+        - Tracearr:
             icon: "tracearr"
             href: "https://tracearr.dtxlan.net"
             description: "Plex Usage Stats"
-    - Arrs:
-        - Radarr:
-            icon: "radarr"
-            href: "https://radarr.dtxlan.net"
-            description: "Movie Management"
+        - MediaLyze:
+            icon: "sh-medialyze"
+            href: "https://medialyze.dtxlan.net"
+            description: "Media Stats"
+    - Library:
         - Sonarr:
             icon: "sonarr"
             href: "https://sonarr.dtxlan.net"
             description: "TV Series Management"
+        - Radarr:
+            icon: "radarr"
+            href: "https://radarr.dtxlan.net"
+            description: "Movie Management"
         - Lidarr:
             icon: "lidarr"
             href: "https://lidarr.dtxlan.net"
@@ -56,31 +54,62 @@ data:
             icon: "bazarr"
             href: "https://bazarr.dtxlan.net"
             description: "Subtitle Management"
-    - Downloaders:
+        - Prowlarr:
+            icon: "prowlarr"
+            href: "https://prowlarr.dtxlan.net"
+            description: "Indexer Management"
+    - Downloads:
         - SABnzbd:
             icon: "sabnzbd"
             href: "https://sab.dtxlan.net"
             description: "NZB Downloader"
-        - Transmission-vpn:
-            icon: "transmission-vpn"
+        - Transmission:
+            icon: "transmission"
             href: "https://txvpn.dtxlan.net"
             description: "Torrent Downloader"
-    - Networking:
+    - Cluster:
+        - Argo CD:
+            icon: "argo-cd"
+            href: "https://argo.dtxlan.net"
+            description: "GitOps Deployment Engine"
+        - Longhorn:
+            icon: "longhorn"
+            href: "https://longhorn.dtxlan.net"
+            description: "Node Storage"
+        - Hubble:
+            icon: "cilium"
+            href: "https://hubble.dtxlan.net"
+            description: "Cluster Netflows"
+        - New Relic:
+            icon: "si-newrelic"
+            href: "https://one.newrelic.com"
+            description: "Monitoring"
+    - Network:
         - AdGuard Home:
             icon: "adguard-home"
             href: "https://adguard.dtxlan.net"
-            description: "DNS manager"
-        - Hubble:
-            icon: "hubble"
-            href: "https://hubble.dtxlan.net"
-            description: "Cluster netflows"
+            description: "DNS Manager"
         - Pangolin:
             icon: "pangolin"
             href: "https://pangolin.johnsonland.net"
-            description: "VPS management"
-
-          
-            # Empty placeholders so the v1.x engine doesn't crash on missing files
+            description: "VPS Management"
+    - Hosts:
+        - pve-1:
+            icon: "proxmox"
+            href: "https://192.168.10.11:8006"
+            description: "Proxmox"
+        - pve-2:
+            icon: "proxmox"
+            href: "https://192.168.10.12:8006"
+            description: "Proxmox"
+        - pve-3:
+            icon: "proxmox"
+            href: "https://192.168.10.13:8006"
+            description: "Proxmox"
+        - OMV NAS:
+            icon: "openmediavault"
+            href: "http://192.168.10.120"
+            description: "Storage"
   bookmarks.yaml: |
     []
   widgets.yaml: |
@@ -91,6 +120,13 @@ data:
       const PUBLIC = "johnsonland.net";
       const LOCAL = ".dtxlan.net";
       if (!location.hostname.endsWith("." + PUBLIC)) return;
+
+      // hide what has no public address (the Hosts group goes entirely)
+      const localOnly = ["Bazarr", "MediaLyze", "Hubble", "AdGuard Home"];
+      const style = document.createElement("style");
+      style.textContent = localOnly.map((n) => 'li.service[data-name="' + n + '"]').join(",") +
+        ',.services-group:has(li.service[data-name="OMV NAS"]) { display: none !important; }';
+      document.head.appendChild(style);
 
       // internal name -> public name, where they differ
       const renamed = { seerr: "requests" };

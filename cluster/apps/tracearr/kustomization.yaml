@@ -7,6 +7,7 @@ resources:
   - sealed-secret.yaml
   - 01-db-and-redis.yaml
   - 02-tracearr.yaml
+  - 03-route.yaml
 
 # Pin app version via Kustomize image override
 images:
