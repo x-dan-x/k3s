@@ -23,7 +23,7 @@ images:
   - name: lscr.io/linuxserver/bazarr
     newTag: 1.6.3
   - name: lscr.io/linuxserver/prowlarr
-    newTag: 3.1.0
+    newTag: 3.2.1
 
 # AUTOMATICALLY INJECT COMMON ENVS TO ALL DEPLOYMENTS HERE
 patches:
